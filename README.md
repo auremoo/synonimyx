@@ -67,7 +67,9 @@ python -m uvicorn main:app --port 8000
 
 Ouvre **http://localhost:8000** dans ton navigateur et joue !
 
-### Jouer depuis un téléphone
+### Jouer depuis un téléphone (réseau local uniquement)
+
+> **Attention** : le jeu tourne en local sur ton PC. Le téléphone doit être **connecté au même Wi-Fi** que le PC, et le **PC doit rester allumé** avec le serveur lancé. Ce n'est pas un site en ligne.
 
 Lance le serveur en écoute sur le réseau local :
 
@@ -75,7 +77,7 @@ Lance le serveur en écoute sur le réseau local :
 python -m uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-Puis ouvre `http://<IP-DE-TON-PC>:8000` depuis le navigateur de ton téléphone (connecté au même Wi-Fi).
+Puis ouvre `http://<IP-DE-TON-PC>:8000` depuis le navigateur de ton téléphone.
 
 Pour trouver l'IP de ton PC :
 - **Windows** : `ipconfig` → adresse IPv4 (ex: `192.168.1.42`)
