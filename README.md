@@ -28,13 +28,24 @@ Un mot secret est choisi aléatoirement. À chaque essai, le jeu indique à quel
 - Python 3.11+
 - pip
 
-### 1. Installer les dépendances
+> Fonctionne sur **Windows**, **macOS** et **Linux**.
+
+### 1. Cloner le projet
+
+```bash
+git clone https://github.com/auremoo/synonimyx.git
+cd synonimyx
+```
+
+### 2. Installer les dépendances
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Préparer le modèle Word2Vec
+> Sur **macOS/Linux**, utilise `pip3` si `pip` pointe vers Python 2.
+
+### 3. Préparer le modèle Word2Vec
 
 Cette étape télécharge le modèle fastText français (~1.2 Go) et en extrait les 50 000 mots les plus courants. À faire **une seule fois** :
 
@@ -42,11 +53,13 @@ Cette étape télécharge le modèle fastText français (~1.2 Go) et en extrait 
 python scripts/prepare_model.py
 ```
 
+> Sur **macOS/Linux**, utilise `python3` si nécessaire.
+
 Cela génère :
 - `data/fr_word2vec_50k.bin` — le modèle compact (~58 Mo)
 - `data/target_words.txt` — la liste des mots cibles
 
-### 3. Lancer le serveur
+### 4. Lancer le serveur
 
 ```bash
 python -m uvicorn main:app --port 8000
@@ -54,8 +67,23 @@ python -m uvicorn main:app --port 8000
 
 Ouvre **http://localhost:8000** dans ton navigateur et joue !
 
+### Jouer depuis un téléphone
+
+Lance le serveur en écoute sur le réseau local :
+
+```bash
+python -m uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+Puis ouvre `http://<IP-DE-TON-PC>:8000` depuis le navigateur de ton téléphone (connecté au même Wi-Fi).
+
+Pour trouver l'IP de ton PC :
+- **Windows** : `ipconfig` → adresse IPv4 (ex: `192.168.1.42`)
+- **macOS** : Préférences Système → Réseau, ou `ifconfig en0`
+- **Linux** : `ip a` ou `hostname -I`
+
 ## Stack technique
 
 - **Backend** : FastAPI + Gensim (Word2Vec)
-- **Frontend** : HTML/CSS/JS vanilla (dark theme, animations, responsive)
+- **Frontend** : HTML/CSS/JS vanilla (dark theme, animations, responsive mobile)
 - **Modèle** : fastText French (cc.fr.300.vec), filtré à 50k mots
