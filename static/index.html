@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synonimyx</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Synoni<span class="logo-accent">myx</span></h1>
+                <span class="tagline">Trouve le mot secret</span>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-hint" id="btn-hint" title="Obtenir un indice">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Indice
+                </button>
+                <button class="btn btn-giveup" id="btn-giveup" title="Abandonner">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    Abandonner
+                </button>
+                <button class="btn btn-new" id="btn-new" title="Nouvelle partie">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    Nouvelle partie
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="game-stats" id="game-stats">
+                <div class="stat">
+                    <span class="stat-value" id="stat-guesses">0</span>
+                    <span class="stat-label">essais</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="stat-best">-</span>
+                    <span class="stat-label">meilleur score</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="stat-closest">-</span>
+                    <span class="stat-label">mot le plus proche</span>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <form id="guess-form" autocomplete="off">
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="guess-input"
+                            placeholder="Entre un mot..."
+                            autofocus
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                        <button type="submit" class="btn-submit" id="btn-submit">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </div>
+                </form>
+                <div class="message" id="message"></div>
+            </div>
+
+            <div class="score-display" id="score-display" style="display:none;">
+                <div class="score-bar-container">
+                    <div class="score-bar" id="score-bar"></div>
+                </div>
+                <div class="score-info">
+                    <span class="score-word" id="score-word"></span>
+                    <span class="score-value" id="score-value"></span>
+                </div>
+            </div>
+
+            <div class="guesses-section">
+                <div class="guesses-header" id="guesses-header" style="display:none;">
+                    <span class="col-rank">#</span>
+                    <span class="col-word">Mot</span>
+                    <span class="col-score">Score</span>
+                    <span class="col-temp">Temp.</span>
+                    <span class="col-proximity">Proximite</span>
+                </div>
+                <div class="guesses-list" id="guesses-list"></div>
+            </div>
+        </main>
+
+        <div class="victory-overlay" id="victory-overlay" style="display:none;">
+            <div class="victory-content">
+                <div class="victory-icon">&#127881;</div>
+                <h2>Bravo !</h2>
+                <p>Tu as trouve le mot <strong id="victory-word"></strong></p>
+                <p>en <strong id="victory-count"></strong> essais</p>
+                <button class="btn btn-new btn-large" id="btn-new-victory">Nouvelle partie</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

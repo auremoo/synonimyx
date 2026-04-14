@@ -1,0 +1,61 @@
+# Synonimyx
+
+Un jeu de devinette sémantique en français, inspiré de [Cémantix](https://cemantix.certitudes.org/).
+
+Un mot secret est choisi aléatoirement. À chaque essai, le jeu indique à quel point ton mot est **sémantiquement proche** du mot secret grâce à un modèle Word2Vec. Contrairement à Cémantix, tu peux jouer **autant de parties que tu veux** par jour.
+
+## Règles du jeu
+
+- Un mot secret est tiré au hasard parmi ~6400 mots français courants
+- Tu proposes des mots, et le jeu te donne un **score de proximité** de 0% à 100%
+- Le score est basé sur la similarité sémantique (Word2Vec), pas sur les lettres
+- Un indicateur de **température** t'aide à te repérer :
+  - 🧊 **Glacé** (0-10%) — très loin
+  - ❄️ **Froid** (10-25%) — loin
+  - 🌿 **Frais** (25-40%) — tu te rapproches
+  - 🌤️ **Tiède** (40-55%) — sur la bonne piste
+  - 🔥 **Chaud** (55-70%) — tout proche
+  - 🌋 **Brûlant** (70-85%) — presque trouvé
+  - 💥 **Feu** (85-100%) — quasi le mot
+- **1 seul indice** par partie (bouton "Indice")
+- Tu peux **abandonner** pour voir la réponse
+- Clique **Nouvelle partie** pour recommencer à tout moment
+
+## Installation
+
+### Prérequis
+
+- Python 3.11+
+- pip
+
+### 1. Installer les dépendances
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Préparer le modèle Word2Vec
+
+Cette étape télécharge le modèle fastText français (~1.2 Go) et en extrait les 50 000 mots les plus courants. À faire **une seule fois** :
+
+```bash
+python scripts/prepare_model.py
+```
+
+Cela génère :
+- `data/fr_word2vec_50k.bin` — le modèle compact (~58 Mo)
+- `data/target_words.txt` — la liste des mots cibles
+
+### 3. Lancer le serveur
+
+```bash
+python -m uvicorn main:app --port 8000
+```
+
+Ouvre **http://localhost:8000** dans ton navigateur et joue !
+
+## Stack technique
+
+- **Backend** : FastAPI + Gensim (Word2Vec)
+- **Frontend** : HTML/CSS/JS vanilla (dark theme, animations, responsive)
+- **Modèle** : fastText French (cc.fr.300.vec), filtré à 50k mots
