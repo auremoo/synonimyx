@@ -1,3 +1,4 @@
+# Synonimyx — Auteur : Aurélien Moote - Moo - 2026 — Licence MIT
 import sys
 from pathlib import Path
 from contextlib import asynccontextmanager
