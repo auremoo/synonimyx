@@ -1,3 +1,6 @@
+> Créé par Aurélien Moote - Moo - 2026. Logiciel libre (licence MIT) :
+> réutilisable à condition de conserver la mention de l'auteur.
+
 # Synonimyx
 
 Un jeu de devinette sémantique en français, inspiré de [Cémantix](https://cemantix.certitudes.org/).
@@ -89,3 +92,9 @@ Pour trouver l'IP de ton PC :
 - **Backend** : FastAPI + Gensim (Word2Vec)
 - **Frontend** : HTML/CSS/JS vanilla (dark theme, animations, responsive mobile)
 - **Modèle** : fastText French (cc.fr.300.vec), filtré à 50k mots
+
+## Auteur & licence
+
+Créé par **Aurélien Moote - Moo - 2026**.
+
+Distribué sous [licence MIT](LICENSE) — réutilisable librement à condition de conserver la mention de l'auteur.

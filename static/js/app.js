@@ -1,3 +1,4 @@
+// Synonimyx — Auteur : Aurélien Moote - Moo - 2026 — Licence MIT
 // Synonimyx - Frontend Game Logic
 
 const API = '/api';
